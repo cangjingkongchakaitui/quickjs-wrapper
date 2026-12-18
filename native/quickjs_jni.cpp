@@ -1637,6 +1637,10 @@ void bind_function(Runtime *rt, JSValueConst object, jstring name, jint id, JSCF
 
 } // namespace
 
+extern "C" JNIEXPORT jint JNICALL Java_com_fongmi_quickjs_QuickJS_bytecodeVersion(JNIEnv *, jclass) {
+    return QUICKJS_BYTECODE_VERSION;
+}
+
 extern "C" JNIEXPORT jlong JNICALL Java_com_fongmi_quickjs_QuickJS_create(JNIEnv *env, jobject owner) {
     auto rt = new Runtime{};
     rt->env = env;
